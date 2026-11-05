@@ -7,7 +7,12 @@ class TutorialTopic_1_3(Node):
     def __init__(self):
         super().__init__('tutorial_node_q_1_3')
         ### STUDENT CODE HERE
-
+        self.new_topic_publisher = self.create_publisher(
+            msg_type=Int32,
+            topic="/tutorial/counter25",
+            qos_profile=10
+        )
+        self.topic_int_message = Int32()
         ### END STUDENT CODE
         
         # This calls the function timer_callback every 0.01 second
@@ -16,7 +21,11 @@ class TutorialTopic_1_3(Node):
 
     def timer_callback(self):
         ### STUDENT CODE HERE
-
+        self.new_topic_publisher.publish(self.topic_int_message)
+        if self.topic_int_message.data < 25:
+            self.topic_int_message.data += 1
+        else:
+            self.timer.cancel()
         ### END STUDENT CODE
         pass
 

@@ -107,6 +107,30 @@ class TutorialTopic_4_3(Node):
         # TODO: 4.3.a Odom Frame IMU
         ### STUDENT CODE HERE
 
+        odom_q = msg_base_link.orientation
+        odom_q_np = [odom_q.x, odom_q.y, odom_q.z, odom_q.w]
+        odom_rot_matrix = tf_transformations.quaternion_matrix(odom_q_np)[:3, :3]
+
+        odom_ang_vel = self.rotate_vector(
+            odom_rot_matrix,
+            msg_base_link.angular_velocity
+        )
+        odom_lin_acc = self.rotate_vector(
+            odom_rot_matrix,
+            msg_base_link.linear_acceleration
+        )
+
+        msg_odom = Imu()
+        msg_odom.header.stamp = msg_base_link.header.stamp
+        msg_odom.header.frame_id = 'odom'
+        msg_odom.orientation = msg_base_link.orientation
+        msg_odom.angular_velocity.x = odom_ang_vel[0]
+        msg_odom.angular_velocity.y = odom_ang_vel[1]
+        msg_odom.angular_velocity.z = odom_ang_vel[2]
+        msg_odom.linear_acceleration.x = odom_lin_acc[0]
+        msg_odom.linear_acceleration.y = odom_lin_acc[1]
+        msg_odom.linear_acceleration.z = odom_lin_acc[2]
+
         ### END STUDENT CODE
 
 

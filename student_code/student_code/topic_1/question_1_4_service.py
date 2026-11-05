@@ -32,7 +32,9 @@ class TutorialTopic_1_4_Service(Node):
         # TODO: Q1.4.b
         self.gate_side_information_service = self.create_service(
             ### STUDENT CODE HERE
-
+                srv_type=GetBuoyLocation,
+                srv_name="/tutorial/get_buoy_location",
+                callback=self.handle_get_buoy_location
             ### END STUDENT CODE
         )
     
@@ -42,6 +44,17 @@ class TutorialTopic_1_4_Service(Node):
         desired_buoy = request.buoy_name
         # TODO: Q1.4.c
         ### STUDENT CODE HERE
+
+        buoy = self.tutorial_map[
+            self.tutorial_map['type'] == desired_buoy
+        ]
+
+        if buoy.empty:
+            response.found = False
+        else:
+            response.x_pos = float(buoy.iloc[0]['x_loc'])
+            response.y_pos = float(buoy.iloc[0]['y_loc'])
+            response.found = True
 
         ### END STUDENT CODE
         return response
