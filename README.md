@@ -2,10 +2,28 @@
 In this repo, you will learn the basics of ROS2 and robotics fundamentals. The goal of this tutorial is start with the basics and slowly progress to creating your own full autonomy stack for the stinger tugs. Throughout this tutorial, you will fill out code blocks, answer questions, and write code. After completing each section, there will be a provided autograder that will verify your work. Only by passing all the required autograder tests should you move onto the next section. If you are having a hard time passing some tests, please reach out! We are more than happy to help. As a side note, some of the instructions will be intentionally ambiguous. This is meant to mimic working on the bigger projects where team leads won't be able to specify everything for you. Try your best to figure it out on your own! But, if you're really stuck feel free to message us.
 
 ## Prerequisites
-- **Some base knowledge of coding/python** If you are not yet familiar with python, you can still attempt to go through this tutorial but it is highly recommended that you learn python first. Some great tutorials are:
-  - https://www.w3schools.com/python/
-  - https://docs.python.org/3/tutorial/index.html
-- Basics of Navigating Linux
+**Some base knowledge of coding/Python.** If you are not yet familiar with Python, you can still attempt to go through this tutorial but it is highly recommended that you learn Python first.
+
+> If you've never touched code before, invest time into learning the basics. We suggest watching [this 1-hour video](https://www.youtube.com/watch?v=8KCuHHeC_M0) (2x speed works just fine!), filling any knowledge gaps with the [W3Schools Python tutorial](https://www.w3schools.com/python/). For a more comprehensive guide, refer to the official [Python documentation](https://docs.python.org/3/tutorial/index.html).
+>
+> If you have worked with code before but not Python specifically, [this 7-minute overview](https://www.youtube.com/watch?v=I2wURDqiXdM&t=181s) is extremely helpful.
+
+**Bash** is a command-line interface (CLI) for Linux/MacOS: used to navigate the filesystem, run terminal commands and install packages. Aside from your own laptop, you'll also SSH into a Raspberry Pi running Ubuntu Linux (which uses Bash).
+
+> [Bandit](overthewire.org/wargames/bandit/bandit0.html) is a great resource to learn Bash basics.
+>
+> **For Windows users:** Your device uses PowerShell, which is similar to Bash but has different commands. You will still need Bash knowledge for the Raspberry Pi, but watch [this video](https://www.youtube.com/watch?v=JvHHgnOqW4w) to understand how the Windows PowerShell works.
+></details>
+
+**Git** is a version control system that helps us track changes in our code. Each project is a 'repository': and we save each batch of changes as 'commits', past versions you can always jump back to if you make a mistake.
+
+> [Learn Git Branching](https://learngitbranching.js.org/) is a great resource to learn Git basics.
+>
+> **GitHub** (you're on it right now!) is an online platform, built on top of Git, that hosts repositories on the cloud. This means we can pull from shared code and collaborate with others, using Git to detect conflicting changes and resolve them locally before uploading to the 'remote' repository.
+
+**To-dos:**
+- Complete up to "Bandit Level 2 → Level 3" starting with https://overthewire.org/wargames/bandit/bandit0.html. Take a screenshot of your results for that level.
+- Complete the first 4 levels of https://learngitbranching.js.org/ and take a screenshot of the stars.
 
 ## Repo Setup
 
